@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body{
+            margin-bottom: 50px;
+            background-color: black;
+        }
+        nav {
+            display: flex;
+            gap: 30px;
+            justify-content: space-around;
+            align-items: center;
+            position: fixed;
+            top: 15px;
+            left: 50%;
+            transform: translateX(-50%); 
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid grey;
+            height: 40px;
+            width: 90%;
+            border-radius: 10px;
+            z-index: 999;
+        }
+        a{
+            color: azure;
+            text-decoration: none;
+        }
+        .button {
+            position: fixed;        
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            
+            display: flex;          
+            justify-content: center;
+            align-items: center;
+            
+            background-color: aqua;
+            color: black;
+            font-size: 20px;
+            height: 50px;
+            width: 50px;
+            border-radius: 50%;
+        }
+        img{
+            object-fit: cover;
+            width: 70%;
+            cursor: pointer;
+        }
+        .img{
+            display: flex;
+            justify-content: center;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .glow-card {
+            position: relative;
+            width: 260px;
+            height: 360px;
+            border-radius: 16px;
+        }
+
+        
+        .glow-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 16px;
+            display: block;
+            transition: transform 0.35s ease;
+        }
+
+        
+        .glow-card img.sharp {
+            position: relative;
+            z-index: 2;
+        }
+        .glow-card img.glow {
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 1;
+            filter: blur(22px) saturate(2.9);
+            opacity: 0;
+            transform: scale(0.95);
+            transition: opacity 0.35s ease, transform 0.35s ease;
+            pointer-events: none;
+        }
+
+        
+        .glow-card:hover img.sharp {
+            transform: translateY(-4px);
+        }
+
+        .glow-card:hover img.glow {
+            opacity: 0.9;
+            transform: scale(1.04) translateY(4px);
+        }
+    </style>
+</head>
+<body id="html">
+    <head>
+        <nav>
+            <a href="#">Home</a>
+            <a href="#">About</a>
+            <a href="#">Courses</a>
+            <a href="#">Contact Us</a>
+        </nav>
+    </head>
+    <main>
+        <div class="img">
+        <img src="https://i.pinimg.com/736x/58/5f/88/585f8831d9007b77752e2cb09ac703f7.jpg" alt="">
+        <img src="https://i.pinimg.com/736x/18/29/66/1829660d393c956e5c4d780c1b3d0ac5.jpg" alt="">
+        <img src="https://i.pinimg.com/736x/cb/8d/0e/cb8d0e9e640e2686d5d611d6eaa87d70.jpg" alt="">
+        <img src="https://i.pinimg.com/736x/54/24/93/542493e0d0db3092d7fd0671b4a645ea.jpg" alt="">
+        <img src="https://i.pinimg.com/736x/78/c8/8e/78c88e7798ea7c1e5d3cf5f38010c893.jpg" alt="">
+        <img src="https://i.pinimg.com/736x/9b/5f/2e/9b5f2eff0a2df54531a048a9e7eee4a7.jpg" alt="">
+        </div>
+    </main>
+    <a class="button" href="#html">&uarr;</a>
+    <script>
+        document.querySelectorAll('.img img').forEach(img => {
+            const wrapper = document.createElement('div');
+            wrapper.className = 'glow-card';
+
+            const glowClone = img.cloneNode();
+            glowClone.className = 'glow';
+            img.className = 'sharp';
+
+            img.parentNode.insertBefore(wrapper, img);
+            wrapper.appendChild(glowClone);
+            wrapper.appendChild(img);
+        });
+    </script>
+</body>
+</html>
